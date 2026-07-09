@@ -1,0 +1,37 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: payroll-api
+  
+  datasource:
+    url: jdbc:mysql://localhost:3306/payroll_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: payroll_user
+    password: payroll_password
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+  
+  sql:
+    init:
+      mode: never
+      schema-locations: classpath:db/schema.sql
+      data-locations: classpath:db/seed.sql
+
+app:
+  jwt:
+    secret: mySecretKeyForJWTTokenGenerationAndValidation
+    expiration: 86400000 # 24 hours in milliseconds
+
+logging:
+  level:
+    com.payroll: DEBUG
+    org.springframework.jdbc: DEBUG
+    org.springframework.security: DEBUG
